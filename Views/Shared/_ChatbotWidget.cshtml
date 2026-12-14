@@ -1,0 +1,42 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+@if (!string.Equals(currentController, "Ai", StringComparison.OrdinalIgnoreCase))
+{
+    <div class="ai-widget-container" id="aiChatWidget">
+        <div class="ai-widget-panel card shadow d-none" id="aiWidgetPanel">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-2 px-3">
+                <div>
+                    <div class="fw-semibold small">AI Chatbot</div>
+                    <div class="ai-widget-subtitle">DeepSeek v4.1 Flash</div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <a asp-controller="Ai" asp-action="Index" class="btn btn-sm btn-outline-light py-0 px-2" title="Mở trang đầy đủ">
+                        Mở rộng
+                    </a>
+                    <button type="button" class="btn-close btn-close-white btn-sm" id="aiWidgetCloseBtn" aria-label="Đóng"></button>
+                </div>
+            </div>
+            <div class="card-body p-2 d-flex flex-column">
+                <div id="widgetChatMessages" class="ai-chat-messages ai-widget-messages flex-grow-1 mb-2">
+                    <div class="ai-msg ai-msg-bot">
+                        <div class="ai-msg-bubble">
+                            Xin chào! Bạn cần hỏi gì về sản phẩm hoặc viết mô tả sản phẩm không?
+                        </div>
+                    </div>
+                </div>
+                <form id="widgetChatForm" class="d-flex gap-2">
+                    <input type="text" id="widgetChatInput" class="form-control form-control-sm"
+                           placeholder="Nhập tin nhắn..." autocomplete="off" />
+                    <button type="submit" id="widgetChatSendBtn" class="btn btn-primary btn-sm px-3">
+                        Gửi
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-primary rounded-pill shadow ai-widget-toggle" id="aiWidgetToggleBtn">
+            AI Chat
+        </button>
+    </div>
+}

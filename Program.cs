@@ -1,11 +1,19 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ProductCategoryMVC.Data;
+using ProductCategoryMVC.Models;
+using ProductCategoryMVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.Configure<AiGatewayOptions>(
+    builder.Configuration.GetSection(AiGatewayOptions.SectionName));
+builder.Services.AddHttpClient<IAiService, DeepSeekAiService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );

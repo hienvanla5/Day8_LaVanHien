@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProductCategoryMVC.Data;
@@ -18,28 +19,36 @@ namespace ProductCategoryMVC.Controllers
                            ProductId = p.ProductId,
                            ProductName = p.ProductName,
                            ProductPrice = p.ProductPrice,
+                           Description = p.Description,
                            CategoryName = c.CategoryName
                        };
             return View(data);
         }
 
         // GET: ProductController/Details/5
+        [Authorize(Roles = "Admin")]
         public ActionResult Details(int id)
         {
             var product = Data.SeedData.Products.FirstOrDefault(p => p.ProductId == id);
+            if (product == null)
+            {
+                return NotFound();
+            }
             var category = Data.SeedData.Categories.FirstOrDefault(c => c.CategoryId == product.CategoryId);
             var productViewModel = new Models.ProductViewModel
             {
                 ProductId = product.ProductId,
                 ProductName = product.ProductName,
                 ProductPrice = product.ProductPrice,
-                CategoryName = category.CategoryName
+                Description = product.Description,
+                CategoryName = category?.CategoryName
             };
 
             return View(productViewModel);
         }
 
         // GET: ProductController/Create
+        [Authorize(Roles = "Admin")]
         public ActionResult Create()
         {
             ViewBag.CategoryId = new SelectList(Data.SeedData.Categories, "CategoryId", "CategoryName");
@@ -47,6 +56,7 @@ namespace ProductCategoryMVC.Controllers
         }
 
         // POST: ProductController/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Product newProduct)
@@ -64,6 +74,7 @@ namespace ProductCategoryMVC.Controllers
         }
 
         // GET: ProductController/Edit/5
+        [Authorize(Roles = "Admin")]
         public ActionResult Edit(int id)
         {
             var product = Data.SeedData.Products.FirstOrDefault(p => p.ProductId == id);
@@ -77,6 +88,7 @@ namespace ProductCategoryMVC.Controllers
         }
 
         // POST: ProductController/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(int id, Product editProduct)
@@ -91,6 +103,7 @@ namespace ProductCategoryMVC.Controllers
 
                 product.ProductName = editProduct.ProductName;
                 product.ProductPrice = editProduct.ProductPrice;
+                product.Description = editProduct.Description;
                 product.CategoryId = editProduct.CategoryId;
                 return RedirectToAction(nameof(Index));
             }
@@ -100,6 +113,7 @@ namespace ProductCategoryMVC.Controllers
         }
 
         // GET: ProductController/Delete/5
+        [Authorize(Roles = "Admin")]
         public ActionResult Delete(int id)
         {
             var product = Data.SeedData.Products.FirstOrDefault(p => p.ProductId == id);
@@ -113,6 +127,7 @@ namespace ProductCategoryMVC.Controllers
         }
 
         // POST: ProductController/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id, IFormCollection collection)

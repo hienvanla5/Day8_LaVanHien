@@ -9,35 +9,43 @@
 <h4>Product</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ProductName" class="control-label"></label>
                 <input asp-for="ProductName" class="form-control" />
                 <span asp-validation-for="ProductName" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ProductPrice" class="control-label"></label>
                 <input asp-for="ProductPrice" class="form-control" />
                 <span asp-validation-for="ProductPrice" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label>Category</label>
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId" class="control-label">Category</label>
                 <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-control">
-                    <option value="value">-- Select Category --</option>
+                    <option value="">-- Select Category --</option>
                 </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Category" class="control-label"></label>
-                <input asp-for="Category" class="form-control" />
-                <span asp-validation-for="Category" class="text-danger"></span>
+            <div class="form-group mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label asp-for="Description" class="control-label mb-0"></label>
+                    <button type="button" id="btnAiSuggestDescription" class="btn btn-sm btn-outline-primary">
+                        Gợi ý mô tả bằng AI
+                    </button>
+                </div>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả hoặc bấm nút gợi ý bằng AI..."></textarea>
+                <div id="aiSuggestStatus" class="form-text"></div>
+                <span asp-validation-for="Description" class="text-danger"></span>
             </div>
-            <div class="form-group">
+
+            <div class="form-group mb-3">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
         </form>

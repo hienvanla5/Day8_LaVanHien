@@ -68,15 +68,15 @@ namespace ProductCategoryMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(string email, string password, bool rememberMe)
         {
-            // gọi phương thức PasswordSignInAsync của SignInManager để đăng nhập user
+            
             var result = await _signInManager.PasswordSignInAsync(email, password, rememberMe, lockoutOnFailure: false);
-            // nếu đăng nhập thành công thì chuyển hướng đến trang chủ
+            
             if (result.Succeeded)
             {
 
                 return RedirectToAction("Index", "Home");
             }
-            // nếu đăng nhập không thành công thì thêm lỗi vào ModelState và trả về View
+            
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
             return View();
         }
@@ -85,10 +85,16 @@ namespace ProductCategoryMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            // gọi phương thức SignOutAsync của SignInManager để đăng xuất user
+            
             await _signInManager.SignOutAsync();
-            // chuyển hướng đến trang chủ
+            
             return RedirectToAction("Index", "Home");
+        }
+
+        public IActionResult AccessDenied()
+        {
+
+            return View();
         }
     }
 }

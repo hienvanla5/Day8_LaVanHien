@@ -1,0 +1,50 @@
+@model ProductCategoryMVC.Models.Category
+@using ProductCategoryMVC.Data
+
+@{
+    ViewData["Title"] = "Category Details";
+    var products = SeedData.Products.Where(p => p.CategoryId == Model.CategoryId).ToList();
+}
+
+<h1>Category Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CategoryName)
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CategoryName)
+    </dd>
+</dl>
+
+<h4>Sản phẩm trong danh mục</h4>
+
+@if (products.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.ProductPrice.ToString("C")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">Chưa có sản phẩm nào trong danh mục này.</p>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.CategoryId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,56 @@
+## Build outputs & heavy dependency/cache folders
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+[Pp]ackages/
+*.nupkg
+*.snupkg
+.nuget/
+node_modules/
+[Tt]est[Rr]esult*/
+BenchmarkDotNet.Artifacts/
+
+## Visual Studio / IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## Sensitive files, secrets, certificates & local databases
+.env
+.env.*
+*.env
+**/secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Production.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.crt
+*.publishsettings
+*.pubxml
+*.pubxml.user
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3
+
+## Logs & OS temp files
+[Ll]og/
+[Ll]ogs/
+*.log
+*.tmp
+*.temp
+*.cache
+Thumbs.db
+.DS_Store
